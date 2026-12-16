@@ -1,5 +1,6 @@
 package entities;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import models.Philosopher;
 
@@ -20,6 +21,30 @@ public class Table {
             philosophers.add(new RandomPhilosopher(i, left, right));
         }
     }
+    private void playRound() throws InterruptedException {
+        Collections.shuffle(philosophers);
+        //threads
+
+        //lista que armazena a thread
+        List<Thread> threads = new ArrayList<>();
+
+        //adiciona a thread
+        for (Philosopher philosopher : philosophers) {
+            Thread t = new Thread(philosopher);
+            t.start();
+            threads.add(t);
+        }
+        for (Thread thread : threads) {
+            thread.join();
+        }
+
+    }
+    public void runRounds(int rounds) throws InterruptedException {        for (int round = 1; round <= rounds; round++) {
+            System.out.println("Rodada " + round + " ");
+            playRound();
+        }
+    }
+
 
 
 }
