@@ -1,5 +1,4 @@
 package entities;
-
 import models.Philosopher;
 
 public class RandomPhilosopher implements Philosopher {
@@ -71,7 +70,7 @@ public class RandomPhilosopher implements Philosopher {
             }
 
         } catch (InterruptedException e) {
-            System.out.println("Processo interrompido" + id);
+            System.out.println("Processo interrompido " + id);
 
         }
     }
