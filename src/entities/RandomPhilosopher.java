@@ -29,7 +29,26 @@ public class RandomPhilosopher implements Philosopher {
 
     @Override
     public boolean pickForks() {
-        return false;
+        //if condiciona dse se o trypick foir malsucedido = retorna como tentou e nao conseguiu
+        if (!rightFork.tryPick()) {
+            System.out.println("Filosofo " + id + " Tentou pegar o garfo mas ele nao estava disponivel.");
+            return false;
+        }
+        forksPickCount++;
+        System.out.println("Filosofo " + id + " Tentou e conseguiu pegar o garfo a sua direita.");
+
+        //lembrete o conceito dese method e early return -> tenta o primeiro if retorna false e sai do method se false se nao valida o 2 e se o 2 true = method true se o 2 false devovle e sai.
+        if(!leftFork.tryPick()) {
+            System.out.println("Filosofo " + id +" tentou pegar o garfo a sua esquerda, porem nao estava disponivel");
+            rightFork.release();
+            return false;
+        }
+
+        forksPickCount++;
+        System.out.println("Filosofo " + id + " Tentou e conseguiu pegar o garfo a sua esquerda.");
+        System.out.println("Filosofo " + id + " Esta comendo...");
+
+        return true;
     }
 
     @Override
