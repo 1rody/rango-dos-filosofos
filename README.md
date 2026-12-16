@@ -1,29 +1,31 @@
-# O Rango dos Filósofos 
+# O Rango dos Filósofos
 
-Implementação em Java do problema do **Jantar dos Filósofos**, sem deadlock.
+> em construção: a parte das rodadas e do placar ainda tá sendo feita
 
-## De onde veio
+## O desafio
 
-Na disciplina do professor Marco Câmara (2º semestre de Engenharia de Software, UCSAL), estudamos deadlock: o que é, as condições pra ele acontecer e formas de evitar. O desafio prático era encontrar um código em Java que removesse essas condições.
+Na aula do professor Marco Câmara, no 2º semestre de Engenharia de Software na UCSAL, o assunto era deadlock e como evitar. Nas aulas ele explicou o conceito teórico e formas diferentes de resolver. O desafio prático era achar um código em **Java** em que o deadlock não acontecesse, ou seja, que removesse as condições de deadlock.
 
-Depois do semestre, resolvi escrever o meu, juntando o que aprendi nessa disciplina com POO, que estudei com o professor Arthur.
+Depois que o semestre acabou, decidi criar o meu próprio, usando o que aprendi em aula junto com o que aprendi de POO com o professor Arthur. Juntei os dois e fiz esse repositório com o código do **Jantar dos Filósofos**.
 
 ## Como funciona
 
-- 5 filósofos, 5 garfos, mesa redonda: cada garfo é dividido entre dois vizinhos
-- A simulação roda em **rodadas**; em cada uma, a ordem dos filósofos é **embaralhada**
-- Cada filósofo tenta pegar o garfo da **direita** e depois o da **esquerda**
-- Se não conseguir o segundo, **devolve o primeiro** e espera a próxima rodada
-- No final, um placar mostra quantas vezes cada filósofo comeu e quantas vezes pegou garfos
+São 5 filósofos numa mesa redonda e 5 garfos, um entre cada um. Pra comer, o filósofo precisa dos dois garfos do lado dele, então cada garfo é disputado por dois vizinhos.
 
-## Por que não dá deadlock
+O jantar roda em rodadas. Em cada rodada, a ordem dos filósofos é sorteada, e cada um tenta pegar primeiro o garfo da direita e depois o da esquerda. Se pegar os dois, ele come. Se pegar só o da direita e o da esquerda tiver ocupado, ele devolve o da direita e fica pra próxima rodada.
 
-Pra ter deadlock, as 4 condições precisam acontecer juntas. Este código quebra a de **posse e espera** nenhum filósofo fica parado segurando um garfo enquanto espera o outro. O `tryLock()` do `ReentrantLock` tenta pegar sem bloquear, e se falhar ele solta o que já tinha.
+No final aparece um placar com quantas vezes cada filósofo comeu e quantas vezes pegou garfo.
+
+## Por que não trava
+
+Pro deadlock acontecer, 4 condições precisam existir ao mesmo tempo. Aqui eu quebrei a de **posse e espera**: nenhum filósofo fica parado segurando um garfo esperando o outro. Ou ele pega os dois, ou solta o que pegou.
+
+Pra isso usei o `tryLock()` do `ReentrantLock`. Ele tenta pegar o garfo e, se não conseguir, devolve `false` na hora em vez de ficar esperando. Com um `boolean` comum isso não funcionaria, porque duas threads podem ver o garfo livre ao mesmo tempo e as duas pegarem.
 
 ## Como rodar
 
-Abra no IntelliJ, rode o `Main.java`.
+Abre no IntelliJ e roda o `Main.java`.
 
 ## Créditos
 
-Código escrito por mim, com orientação do Claude, Grok e DeepSeek pra tirar dúvidas (principalmente sobre `Runnable` e threads).
+O código foi escrito por mim, com ajuda do Claude (correcao e melhoria do readme + guia de diagramas e duvidas), principalmente sobre `Runnable` e threads. 
