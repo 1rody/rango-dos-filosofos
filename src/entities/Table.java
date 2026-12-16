@@ -46,5 +46,10 @@ public class Table {
     }
 
 
-
+    public void printScore() {
+        System.out.println("Resultado");
+        for (Philosopher philosopher : philosophers ) {
+            System.out.println("FIlosofo" + philosopher.getId() + " comeu " +philosopher.getMealsCount()+ " x " + " pegou os garfos "+ philosopher.getForksPickCount() + " vezes ");
+        }
+    }
 }
