@@ -11,7 +11,7 @@ public class RandomPhilosopher implements Philosopher {
     int forksPickCount;
 
     //constructor
-    public RandomPhilosopher(Fork rightFork, int mealsCount, int forksPickCount, int id, Fork leftFork) {
+    public RandomPhilosopher(Fork rightFork, Fork leftFork) {
         this.rightFork = rightFork;
         this.id = id;
         this.leftFork = leftFork;
