@@ -46,7 +46,6 @@ public class RandomPhilosopher implements Philosopher {
 
         forksPickCount++;
         System.out.println("Filosofo " + id + " Tentou e conseguiu pegar o garfo a sua esquerda.");
-        System.out.println("Filosofo " + id + " Esta comendo...");
 
         return true;
     }
@@ -58,6 +57,23 @@ public class RandomPhilosopher implements Philosopher {
         mealsCount++;
         //joga a thread para dormir por 1s
         Thread.sleep(1000);
+    }
+
+    @Override
+    public void run() {
+        //trycach ja iniicia a tentativa de pensamento do filosofo depois tenta pegar os garfos apos o filosofo pensar.
+        try {
+            think();
+            if(pickForks()) {
+                eat();
+                releaseForks();
+                System.out.println("O filosofo " + id + " terminou de comer e soltou os garfos.");
+            }
+
+        } catch (InterruptedException e) {
+            System.out.println("Processo interrompido" + id);
+
+        }
     }
 
     @Override
