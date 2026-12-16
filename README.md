@@ -20,16 +20,6 @@ Depois do semestre, resolvi escrever o meu, juntando o que aprendi nessa discipl
 
 Pra ter deadlock, as 4 condições precisam acontecer juntas. Este código quebra a de **posse e espera** nenhum filósofo fica parado segurando um garfo enquanto espera o outro. O `tryLock()` do `ReentrantLock` tenta pegar sem bloquear, e se falhar ele solta o que já tinha.
 
-## Estrutura
-
-src/
-├── Main.java
-├── models/Philosopher.java          → interface (contrato do filósofo)
-└── entities/
-    ├── Fork.java                    → garfo com ReentrantLock
-    ├── RandomPhilosopher.java       → filósofo que tenta e desiste
-    └── Table.java                   → controla as rodadas
-
 ## Como rodar
 
 Abra no IntelliJ, rode o `Main.java`.
