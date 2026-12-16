@@ -34,12 +34,18 @@ public class RandomPhilosopher implements Philosopher {
 
     @Override
     public void eat() throws InterruptedException {
-
+        System.out.println("O filosofo " + id + " Esta comendo");
+        //aumenta +1 no contador de quantas vezes o filosofo comeu
+        mealsCount++;
+        //joga a thread para dormir por 1s
+        Thread.sleep(1000);
     }
 
     @Override
     public void releaseForks() {
-
+        //libera fork esquerdo e fork direito
+        leftFork.release();
+        rightFork.release();
     }
 
     @Override
