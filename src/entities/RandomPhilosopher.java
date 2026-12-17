@@ -1,5 +1,6 @@
 package entities;
 import models.Philosopher;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class RandomPhilosopher implements Philosopher {
     //importa de interface e implementa
@@ -9,6 +10,7 @@ public class RandomPhilosopher implements Philosopher {
     private final Fork rightFork;
     private int mealsCount;
     private int forksPickCount;
+    private boolean ateLastRound;
 
     //constructor
     public RandomPhilosopher(int id, Fork leftFork, Fork rightFork) {
@@ -54,10 +56,13 @@ public class RandomPhilosopher implements Philosopher {
         System.out.println("O filosofo " + id + " Esta comendo");
         //aumenta +1 no contador de quantas vezes o filosofo comeu
         mealsCount++;
-        //joga a thread para dormir por 1s
-        Thread.sleep(1000);
-    }
+        //joga a thread para dormir por tempo aleatorio
 
+        //uso o threadolcoarandom para ser um tmepo aleatorio de alimentacao assim reduzindo
+        // o risco de starvation
+        int waiting = ThreadLocalRandom.current().nextInt(100, 1000);
+        Thread.sleep(waiting);
+    }
     @Override
     public void run() {
         //trycach ja iniicia a tentativa de pensamento do filosofo depois tenta pegar os garfos apos o filosofo pensar.

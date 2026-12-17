@@ -9,7 +9,8 @@ public class Table {
     private final List<Philosopher> philosophers;
     private final List<Fork> forks;
 
-    public Table(int quantity) {        this.philosophers = new ArrayList<>();
+    public Table(int quantity) {
+        this.philosophers = new ArrayList<>();
         this.forks = new ArrayList<>();
 
         for (int i = 0; i < quantity; i++) {
@@ -39,7 +40,8 @@ public class Table {
         }
 
     }
-    public void runRounds(int rounds) throws InterruptedException {        for (int round = 1; round <= rounds; round++) {
+    public void runRounds(int rounds) throws InterruptedException {
+        for (int round = 1; round <= rounds; round++) {
             System.out.println("Rodada " + round + " ");
             playRound();
         }
@@ -49,7 +51,7 @@ public class Table {
     public void printScore() {
         System.out.println("Resultado");
         for (Philosopher philosopher : philosophers ) {
-            System.out.println("FIlosofo" + philosopher.getId() + " comeu " +philosopher.getMealsCount()+ " x " + " pegou os garfos "+ philosopher.getForksPickCount() + " vezes ");
+            System.out.println("FIlosofo " + philosopher.getId() + " comeu " +philosopher.getMealsCount()+ " x " + " pegou os garfos "+ philosopher.getForksPickCount() + " vezes ");
         }
     }
 }
