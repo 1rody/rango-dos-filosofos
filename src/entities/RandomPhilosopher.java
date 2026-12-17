@@ -12,6 +12,11 @@ public class RandomPhilosopher implements Philosopher {
     private int forksPickCount;
     private boolean ateLastRound;
 
+
+    //para garantir maior igualdade de resultados vou implementar aging
+    private static final int aging = 50;
+
+
     //constructor
     public RandomPhilosopher(int id, Fork leftFork, Fork rightFork) {
         this.id = id;
@@ -24,8 +29,10 @@ public class RandomPhilosopher implements Philosopher {
     @Override
     public void think() throws InterruptedException {
         System.out.println("Filosofo "+ id + " Esta pensando...");
-        //apos exibir deixa a thread dormindo por 1000ms -> 1 seg
-        Thread.sleep(1000);
+        //apos exibir deixa a thread dormindo por um sortieo aleatorio unido ao metodo de aging.
+        int base = ThreadLocalRandom.current().nextInt(100, 1000);
+        int agingc = mealsCount * aging;
+        Thread.sleep(base + agingc);
     }
 
     @Override
